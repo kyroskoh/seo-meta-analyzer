@@ -1,0 +1,143 @@
+'use client';
+
+import { useSEOStore } from '@/lib/store';
+import { CheckCircle, AlertTriangle, XCircle, Info } from 'lucide-react';
+
+const getIssueIcon = (type: string) => {
+  switch (type) {
+    case 'error':
+      return <XCircle className="h-5 w-5 text-red-500" />;
+    case 'warning':
+      return <AlertTriangle className="h-5 w-5 text-yellow-500" />;
+    case 'info':
+      return <Info className="h-5 w-5 text-blue-500" />;
+    default:
+      return <Info className="h-5 w-5 text-gray-500" />;
+  }
+};
+
+const getScoreColor = (score: number) => {
+  if (score >= 80) return 'text-green-600';
+  if (score >= 60) return 'text-yellow-600';
+  return 'text-red-600';
+};
+
+const getScoreBg = (score: number) => {
+  if (score >= 80) return 'bg-green-100';
+  if (score >= 60) return 'bg-yellow-100';
+  return 'bg-red-100';
+};
+
+export default function SEOResults() {
+  const { currentAnalysis } = useSEOStore();
+
+  if (!currentAnalysis) {
+    return null;
+  }
+
+  const { score, breakdown, tags, issues, url } = currentAnalysis;
+
+  return (
+    <div className="w-full max-w-4xl mx-auto mt-8 space-y-6">
+      {/* Header */}
+      <div className="text-center">
+        <h2 className="text-2xl font-bold text-gray-900 mb-2">SEO Analysis Results</h2>
+        <p className="text-gray-600">
+          Analysis for: <span className="font-medium">{url}</span>
+        </p>
+      </div>
+
+      {/* Overall Score */}
+      <div className={`rounded-lg p-6 ${getScoreBg(score)}`}>
+        <div className="text-center">
+          <div className={`text-4xl font-bold ${getScoreColor(score)} mb-2`}>
+            {score}/100
+          </div>
+          <p className="text-gray-700 font-medium">Overall SEO Score</p>
+        </div>
+      </div>
+
+      {/* Category Breakdown */}
+      <div className="bg-white rounded-lg shadow-md p-6">
+        <h3 className="text-xl font-semibold mb-4">Score Breakdown</h3>
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+          {Object.entries(breakdown).map(([category, categoryScore]) => (
+            <div key={category} className="text-center">
+              <div className={`text-2xl font-bold ${getScoreColor(categoryScore)}`}>
+                {categoryScore}
+              </div>
+              <p className="text-sm text-gray-600 capitalize">{category}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Issues */}
+      {issues.length > 0 && (
+        <div className="bg-white rounded-lg shadow-md p-6">
+          <h3 className="text-xl font-semibold mb-4">Issues & Recommendations</h3>
+          <div className="space-y-4">
+            {issues.map((issue, index) => (
+              <div key={index} className="flex items-start space-x-3 p-4 rounded-lg border">
+                {getIssueIcon(issue.type)}
+                <div className="flex-1">
+                  <p className="font-medium text-gray-900">{issue.message}</p>
+                  <p className="text-sm text-gray-600 mt-1">{issue.recommendation}</p>
+                  <span className="inline-block mt-2 px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-700">
+                    {issue.category}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Meta Tags Summary */}
+      <div className="bg-white rounded-lg shadow-md p-6">
+        <h3 className="text-xl font-semibold mb-4">Meta Tags Summary</h3>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div>
+            <h4 className="font-medium text-gray-900 mb-2">Basic Tags</h4>
+            <div className="space-y-2 text-sm">
+              <div>
+                <span className="font-medium">Title:</span>{' '}
+                <span className="text-gray-700">{tags.title || 'Not found'}</span>
+              </div>
+              <div>
+                <span className="font-medium">Description:</span>{' '}
+                <span className="text-gray-700">{tags.description || 'Not found'}</span>
+              </div>
+              <div>
+                <span className="font-medium">H1 Tags:</span>{' '}
+                <span className="text-gray-700">
+                  {tags.h1.length > 0 ? `${tags.h1.length} found` : 'None found'}
+                </span>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <h4 className="font-medium text-gray-900 mb-2">Social Tags</h4>
+            <div className="space-y-2 text-sm">
+              <div>
+                <span className="font-medium">Open Graph:</span>{' '}
+                <span className="text-gray-700">
+                  {tags.ogTitle || tags.ogDescription ? 'Present' : 'Missing'}
+                </span>
+              </div>
+              <div>
+                <span className="font-medium">Twitter Card:</span>{' '}
+                <span className="text-gray-700">{tags.twitterCard || 'Not found'}</span>
+              </div>
+              <div>
+                <span className="font-medium">Canonical URL:</span>{' '}
+                <span className="text-gray-700">{tags.canonical ? 'Present' : 'Missing'}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

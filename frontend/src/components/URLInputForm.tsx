@@ -12,9 +12,21 @@ const urlSchema = z.object({
   url: z
     .string()
     .min(1, 'URL is required')
-    .url('Please enter a valid URL')
-    .refine((url) => url.startsWith('http'), {
-      message: 'URL must start with http:// or https://',
+    .refine((url) => {
+      // Basic domain validation for URLs without protocol
+      const domainPattern = /^([a-zA-Z0-9]([a-zA-Z0-9\-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}(\/.*)?(\?.*)?(#.*)?$/;
+      const urlPattern = /^https?:\/\//;
+      
+      return urlPattern.test(url) || domainPattern.test(url);
+    }, {
+      message: 'Please enter a valid URL or domain name'
+    })
+    .transform((url) => {
+      // If URL doesn't start with http:// or https://, add https://
+      if (!url.startsWith('http://') && !url.startsWith('https://')) {
+        return `https://${url}`;
+      }
+      return url;
     }),
 });
 
@@ -30,7 +42,8 @@ export default function URLInputForm() {
     reset,
   } = useForm<URLFormData>({
     resolver: zodResolver(urlSchema),
-    mode: 'onChange',
+    mode: 'onBlur',
+    reValidateMode: 'onChange',
   });
 
   const onSubmit = async (data: URLFormData) => {
@@ -56,8 +69,8 @@ export default function URLInputForm() {
           <div className="flex rounded-lg shadow-lg border-2 border-gray-400 focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500 bg-white">
             <input
               {...register('url')}
-              type="url"
-              placeholder="Enter website URL (e.g., https://example.com)"
+              type="text"
+              placeholder="Enter website URL (e.g., example.com or https://example.com)"
               className="flex-1 px-4 py-3 text-lg rounded-l-lg border-0 focus:outline-none focus:ring-0 bg-white text-gray-900 placeholder-gray-500"
               disabled={isLoading}
               suppressHydrationWarning
@@ -96,6 +109,9 @@ export default function URLInputForm() {
         <div className="text-center text-sm text-gray-700">
           <p className="font-medium">
             Enter any website URL to analyze its SEO meta tags, social media previews, and get optimization recommendations.
+          </p>
+          <p className="text-xs text-gray-600 mt-1">
+            You can enter URLs with or without http:// or https:// (we'll add https:// automatically)
           </p>
         </div>
       </form>

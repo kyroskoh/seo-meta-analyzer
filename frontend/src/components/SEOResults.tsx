@@ -108,43 +108,51 @@ export default function SEOResults() {
       {/* Meta Tags Summary */}
       <div className="bg-white rounded-lg shadow-md p-6">
         <h3 className="text-xl font-semibold mb-4 text-gray-900">Meta Tags Summary</h3>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2">
           <div>
-            <h4 className="font-semibold text-gray-900 mb-2">Basic Tags</h4>
-            <div className="space-y-2 text-sm">
+            <h4 className="font-semibold text-gray-900 mb-3">Basic Tags</h4>
+            <div className="space-y-3 text-sm">
               <div>
-                <span className="font-semibold text-gray-900">Title:</span>{' '}
-                <span className="text-gray-700">{tags.title || 'Not found'}</span>
+                <div className="font-semibold text-gray-900 mb-1">Title:</div>
+                <div className="text-gray-700 break-words leading-relaxed">
+                  {tags.title || 'Not found'}
+                </div>
               </div>
               <div>
-                <span className="font-semibold text-gray-900">Description:</span>{' '}
-                <span className="text-gray-700">{tags.description || 'Not found'}</span>
+                <div className="font-semibold text-gray-900 mb-1">Description:</div>
+                <div className="text-gray-700 break-words leading-relaxed">
+                  {tags.description || 'Not found'}
+                </div>
               </div>
               <div>
-                <span className="font-semibold text-gray-900">H1 Tags:</span>{' '}
-                <span className="text-gray-700">
+                <div className="font-semibold text-gray-900 mb-1">H1 Tags:</div>
+                <div className="text-gray-700">
                   {tags.h1.length > 0 ? `${tags.h1.length} found` : 'None found'}
-                </span>
+                </div>
               </div>
             </div>
           </div>
           
           <div>
-            <h4 className="font-semibold text-gray-900 mb-2">Social Tags</h4>
-            <div className="space-y-2 text-sm">
+            <h4 className="font-semibold text-gray-900 mb-3">Social Tags</h4>
+            <div className="space-y-3 text-sm">
               <div>
-                <span className="font-semibold text-gray-900">Open Graph:</span>{' '}
-                <span className="text-gray-700">
+                <div className="font-semibold text-gray-900 mb-1">Open Graph:</div>
+                <div className="text-gray-700">
                   {tags.ogTitle || tags.ogDescription ? 'Present' : 'Missing'}
-                </span>
+                </div>
               </div>
               <div>
-                <span className="font-semibold text-gray-900">Twitter Card:</span>{' '}
-                <span className="text-gray-700">{tags.twitterCard || 'Not found'}</span>
+                <div className="font-semibold text-gray-900 mb-1">Twitter Card:</div>
+                <div className="text-gray-700">
+                  {tags.twitterCard || 'Not found'}
+                </div>
               </div>
               <div>
-                <span className="font-semibold text-gray-900">Canonical URL:</span>{' '}
-                <span className="text-gray-700">{tags.canonical ? 'Present' : 'Missing'}</span>
+                <div className="font-semibold text-gray-900 mb-1">Canonical URL:</div>
+                <div className="text-gray-700 break-all leading-relaxed">
+                  {tags.canonical ? 'Present' : 'Missing'}
+                </div>
               </div>
             </div>
           </div>

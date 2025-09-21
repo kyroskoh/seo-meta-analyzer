@@ -62,14 +62,14 @@ export default function SEOResults() {
 
       {/* Category Breakdown */}
       <div className="bg-white rounded-lg shadow-md p-6">
-        <h3 className="text-xl font-semibold mb-4">Score Breakdown</h3>
+        <h3 className="text-xl font-semibold mb-4 text-gray-900">Score Breakdown</h3>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           {Object.entries(breakdown).map(([category, categoryScore]) => (
             <div key={category} className="text-center">
               <div className={`text-2xl font-bold ${getScoreColor(categoryScore)}`}>
                 {categoryScore}
               </div>
-              <p className="text-sm text-gray-600 capitalize">{category}</p>
+              <p className="text-sm text-gray-800 capitalize font-medium">{category}</p>
             </div>
           ))}
         </div>
@@ -87,7 +87,7 @@ export default function SEOResults() {
       {/* Issues */}
       {issues.length > 0 && (
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h3 className="text-xl font-semibold mb-4">Issues & Recommendations</h3>
+          <h3 className="text-xl font-semibold mb-4 text-gray-900">Issues & Recommendations</h3>
           <div className="space-y-4">
             {issues.map((issue, index) => (
               <div key={index} className="flex items-start space-x-3 p-4 rounded-lg border">
@@ -107,21 +107,21 @@ export default function SEOResults() {
 
       {/* Meta Tags Summary */}
       <div className="bg-white rounded-lg shadow-md p-6">
-        <h3 className="text-xl font-semibold mb-4">Meta Tags Summary</h3>
+        <h3 className="text-xl font-semibold mb-4 text-gray-900">Meta Tags Summary</h3>
         <div className="grid gap-4 md:grid-cols-2">
           <div>
-            <h4 className="font-medium text-gray-900 mb-2">Basic Tags</h4>
+            <h4 className="font-semibold text-gray-900 mb-2">Basic Tags</h4>
             <div className="space-y-2 text-sm">
               <div>
-                <span className="font-medium">Title:</span>{' '}
+                <span className="font-semibold text-gray-900">Title:</span>{' '}
                 <span className="text-gray-700">{tags.title || 'Not found'}</span>
               </div>
               <div>
-                <span className="font-medium">Description:</span>{' '}
+                <span className="font-semibold text-gray-900">Description:</span>{' '}
                 <span className="text-gray-700">{tags.description || 'Not found'}</span>
               </div>
               <div>
-                <span className="font-medium">H1 Tags:</span>{' '}
+                <span className="font-semibold text-gray-900">H1 Tags:</span>{' '}
                 <span className="text-gray-700">
                   {tags.h1.length > 0 ? `${tags.h1.length} found` : 'None found'}
                 </span>
@@ -130,20 +130,20 @@ export default function SEOResults() {
           </div>
           
           <div>
-            <h4 className="font-medium text-gray-900 mb-2">Social Tags</h4>
+            <h4 className="font-semibold text-gray-900 mb-2">Social Tags</h4>
             <div className="space-y-2 text-sm">
               <div>
-                <span className="font-medium">Open Graph:</span>{' '}
+                <span className="font-semibold text-gray-900">Open Graph:</span>{' '}
                 <span className="text-gray-700">
                   {tags.ogTitle || tags.ogDescription ? 'Present' : 'Missing'}
                 </span>
               </div>
               <div>
-                <span className="font-medium">Twitter Card:</span>{' '}
+                <span className="font-semibold text-gray-900">Twitter Card:</span>{' '}
                 <span className="text-gray-700">{tags.twitterCard || 'Not found'}</span>
               </div>
               <div>
-                <span className="font-medium">Canonical URL:</span>{' '}
+                <span className="font-semibold text-gray-900">Canonical URL:</span>{' '}
                 <span className="text-gray-700">{tags.canonical ? 'Present' : 'Missing'}</span>
               </div>
             </div>

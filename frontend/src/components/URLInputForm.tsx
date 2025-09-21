@@ -53,13 +53,14 @@ export default function URLInputForm() {
     <div className="w-full max-w-2xl mx-auto">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div className="relative">
-          <div className="flex rounded-lg shadow-lg border border-gray-300 focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-transparent">
+          <div className="flex rounded-lg shadow-lg border-2 border-gray-400 focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-blue-500 bg-white">
             <input
               {...register('url')}
               type="url"
               placeholder="Enter website URL (e.g., https://example.com)"
-              className="flex-1 px-4 py-3 text-lg rounded-l-lg border-0 focus:outline-none focus:ring-0"
+              className="flex-1 px-4 py-3 text-lg rounded-l-lg border-0 focus:outline-none focus:ring-0 bg-white text-gray-900 placeholder-gray-500"
               disabled={isLoading}
+              suppressHydrationWarning
             />
             <button
               type="submit"
@@ -92,8 +93,8 @@ export default function URLInputForm() {
           )}
         </div>
 
-        <div className="text-center text-sm text-gray-500">
-          <p>
+        <div className="text-center text-sm text-gray-700">
+          <p className="font-medium">
             Enter any website URL to analyze its SEO meta tags, social media previews, and get optimization recommendations.
           </p>
         </div>

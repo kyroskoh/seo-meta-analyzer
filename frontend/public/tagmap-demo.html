@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Interactive TagMap Demo</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 20px;
+            background: #f8fafc;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        
+        .title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+        
+        .controls-panel {
+            background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 16px;
+            align-items: center;
+        }
+        
+        .control-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 8px;
+        }
+        
+        .control-item {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.875rem;
+            color: #1e40af;
+        }
+        
+        .zoom-display {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #bfdbfe;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #1e40af;
+        }
+        
+        .tagmap-container {
+            position: relative;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .zoom-controls {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+            padding: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        
+        .zoom-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: bold;
+            color: #6b7280;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        
+        .zoom-btn:hover {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 16px;
+            padding: 12px 16px;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+        }
+        
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .svg-container {
+            background: white;
+            cursor: grab;
+        }
+        
+        .svg-container:active {
+            cursor: grabbing;
+        }
+        
+        .info-panel {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            max-width: 300px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">🔍 Enhanced Interactive TagMap</h1>
+            <p style="color: #6b7280; margin: 0;">Fully interactive SEO tag visualization with pan, zoom, and drag capabilities</p>
+        </div>
+        
+        <div class="controls-panel">
+            <div class="controls-grid">
+                <div class="control-items">
+                    <div class="control-item">
+                        <span>🖱️</span>
+                        <span>Drag to pan</span>
+                    </div>
+                    <div class="control-item">
+                        <span>🔍</span>
+                        <span>Scroll to zoom</span>
+                    </div>
+                    <div class="control-item">
+                        <span>👆</span>
+                        <span>Double-click reset</span>
+                    </div>
+            <div class="control-item" style="background: rgba(59, 130, 246, 0.2);">
+                        <span>🎯</span>
+                        <span><strong>Drag nodes</strong></span>
+                    </div>
+                </div>
+                <div class="zoom-display">
+                    Zoom: <span id="zoom-level">100%</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-dot" style="background-color: #059669;"></div>
+                <span>Good</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background-color: #d97706;"></div>
+                <span>Warning</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background-color: #dc2626;"></div>
+                <span>Error</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot" style="background-color: #4b5563;"></div>
+                <span>Missing</span>
+            </div>
+        </div>
+        
+        <div class="tagmap-container">
+            <svg id="tagmap" width="100%" height="600"></svg>
+            <div class="zoom-controls">
+                <button class="zoom-btn" id="zoom-in" title="Zoom In">+</button>
+                <button class="zoom-btn" id="zoom-out" title="Zoom Out">−</button>
+                <button class="zoom-btn" id="zoom-reset" title="Reset Zoom">⌂</button>
+            </div>
+            <div class="info-panel" id="info-panel">
+                <h3 id="node-name">Node Info</h3>
+                <div id="node-details"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample SEO analysis data
+        const sampleData = {
+            nodes: [
+                // Root node
+                { id: 'seo-tags', name: 'SEO Tags', type: 'root', status: 'good', score: 85 },
+                
+                // Category nodes
+                { id: 'basic-seo', name: 'Basic SEO', type: 'category', status: 'warning', score: 75 },
+                { id: 'social-media', name: 'Social Media', type: 'category', status: 'good', score: 95 },
+                { id: 'technical-seo', name: 'Technical SEO', type: 'category', status: 'warning', score: 70 },
+                
+                // Basic SEO tags
+                { id: 'title', name: 'Title', type: 'tag', status: 'warning', score: 70, value: 'GitHub · Build and ship software...' },
+                { id: 'description', name: 'Meta Description', type: 'tag', status: 'warning', score: 75, value: 'Join the world\'s most widely adopted...' },
+                { id: 'keywords', name: 'Keywords', type: 'tag', status: 'missing', value: '' },
+                
+                // Social Media tags
+                { id: 'og-title', name: 'OG Title', type: 'tag', status: 'good', value: 'GitHub · Build and ship software' },
+                { id: 'og-description', name: 'OG Description', type: 'tag', status: 'good', value: 'Join the world\'s most widely adopted' },
+                { id: 'og-image', name: 'OG Image', type: 'tag', status: 'good', value: 'https://images.ctfassets.net/...' },
+                { id: 'twitter-card', name: 'Twitter Card', type: 'tag', status: 'good', value: 'summary_large_image' },
+                
+                // Technical SEO tags
+                { id: 'canonical', name: 'Canonical URL', type: 'tag', status: 'good', score: 95, value: 'https://github.com' },
+                { id: 'robots', name: 'Robots', type: 'tag', status: 'missing', value: '' },
+                { id: 'language', name: 'Language', type: 'tag', status: 'good', value: 'en' },
+                { id: 'h1-tags', name: 'H1 Tags', type: 'tag', status: 'warning', value: '4 H1 tags found' }
+            ],
+            links: [
+                // Root to categories
+                { source: 'seo-tags', target: 'basic-seo' },
+                { source: 'seo-tags', target: 'social-media' },
+                { source: 'seo-tags', target: 'technical-seo' },
+                
+                // Basic SEO category to tags
+                { source: 'basic-seo', target: 'title' },
+                { source: 'basic-seo', target: 'description' },
+                { source: 'basic-seo', target: 'keywords' },
+                
+                // Social Media category to tags
+                { source: 'social-media', target: 'og-title' },
+                { source: 'social-media', target: 'og-description' },
+                { source: 'social-media', target: 'og-image' },
+                { source: 'social-media', target: 'twitter-card' },
+                
+                // Technical SEO category to tags
+                { source: 'technical-seo', target: 'canonical' },
+                { source: 'technical-seo', target: 'robots' },
+                { source: 'technical-seo', target: 'language' },
+                { source: 'technical-seo', target: 'h1-tags' }
+            ]
+        };
+
+        // Initialize the TagMap
+        function initTagMap() {
+            const svg = d3.select('#tagmap');
+            const width = 1000;
+            const height = 600;
+            
+            svg.attr('viewBox', `0 0 ${width} ${height}`);
+            
+            // Create canvas group for pan/zoom
+            const canvas = svg.append('g').attr('class', 'canvas-group');
+            
+            // Background for pan interaction
+            svg.append('rect')
+                .attr('width', width)
+                .attr('height', height)
+                .attr('fill', 'transparent');
+            
+            // Color and size mappings
+            const colorMap = {
+                good: '#059669',
+                warning: '#d97706', 
+                error: '#dc2626',
+                missing: '#4b5563'
+            };
+            
+            const sizeMap = {
+                root: 24,
+                category: 18,
+                tag: 12
+            };
+            
+            // Set up zoom behavior
+            const zoom = d3.zoom()
+                .scaleExtent([0.1, 4])
+                .on('zoom', (event) => {
+                    const { x, y, k } = event.transform;
+                    canvas.attr('transform', `translate(${x},${y}) scale(${k})`);
+                    document.getElementById('zoom-level').textContent = Math.round(k * 100) + '%';
+                });
+            
+            svg.call(zoom);
+            
+            // Zoom control buttons
+            document.getElementById('zoom-in').onclick = () => {
+                svg.transition().duration(300).call(zoom.scaleBy, 1.5);
+            };
+            
+            document.getElementById('zoom-out').onclick = () => {
+                svg.transition().duration(300).call(zoom.scaleBy, 0.67);
+            };
+            
+            document.getElementById('zoom-reset').onclick = () => {
+                svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity);
+            };
+            
+            // Double-click to reset
+            svg.on('dblclick.zoom', () => {
+                svg.transition().duration(750).call(zoom.transform, d3.zoomIdentity);
+            });
+            
+            // Create force simulation
+            const simulation = d3.forceSimulation(sampleData.nodes)
+                .force('link', d3.forceLink(sampleData.links).id(d => d.id).distance(80))
+                .force('charge', d3.forceManyBody().strength(-300))
+                .force('center', d3.forceCenter(width / 2, height / 2))
+                .force('collision', d3.forceCollide().radius(d => sizeMap[d.type] + 8));
+            
+            // Create links
+            const link = canvas.append('g')
+                .selectAll('line')
+                .data(sampleData.links)
+                .join('line')
+                .attr('stroke', '#94a3b8')
+                .attr('stroke-opacity', 0.6)
+                .attr('stroke-width', 2);
+            
+            // Create nodes
+            const node = canvas.append('g')
+                .selectAll('circle')
+                .data(sampleData.nodes)
+                .join('circle')
+                .attr('r', d => sizeMap[d.type])
+                .attr('fill', d => colorMap[d.status])
+                .attr('stroke', '#fff')
+        .attr('stroke-width', 2)
+                .attr('cursor', 'grab')
+                .style('cursor', 'pointer');
+            
+            // Add labels
+            const label = canvas.append('g')
+                .selectAll('text')
+                .data(sampleData.nodes)
+                .join('text')
+                .text(d => d.name)
+                .attr('font-size', d => d.type === 'root' ? '14px' : d.type === 'category' ? '12px' : '10px')
+                .attr('font-weight', d => d.type === 'root' ? 'bold' : d.type === 'category' ? '600' : 'normal')
+                .attr('text-anchor', 'middle')
+                .attr('dy', d => sizeMap[d.type] + 16)
+                .attr('fill', '#1f2937')
+                .style('pointer-events', 'none');
+            
+            // Enhanced drag behavior with better visual feedback
+            const drag = d3.drag()
+                .on('start', (event, d) => {
+                    // Stop propagation to prevent zoom behavior during drag
+                    event.sourceEvent.stopPropagation();
+                    
+                    // Restart the simulation with higher alpha for smoother movement
+                    if (!event.active) simulation.alphaTarget(0.3).restart();
+                    
+                    // Fix the node position at the current position
+                    d.fx = d.x;
+                    d.fy = d.y;
+                    
+                    // Visually indicate the node is being dragged
+                    const draggedNode = d3.select(event.sourceEvent.target);
+                    draggedNode
+                        .style('cursor', 'grabbing')
+                        .style('stroke', '#3b82f6')  // Blue highlight during drag
+                        .style('stroke-width', '4px');
+                        
+                    // Also highlight connected links during drag
+                    link
+                        .filter(l => l.source.id === d.id || l.target.id === d.id)
+                        .attr('stroke', '#3b82f6')
+                        .attr('stroke-width', 3);
+                })
+                .on('drag', (event, d) => {
+                    // Update the fixed position as the node is dragged
+                    d.fx = event.x;
+                    d.fy = event.y;
+                })
+                .on('end', (event, d) => {
+                    // Return simulation to normal
+                    if (!event.active) simulation.alphaTarget(0);
+                    
+                    // Option 1: Keep the node fixed at its final position
+                    // Uncomment these lines to make nodes stay where they're dragged to
+                    // d.fx = d.x;
+                    // d.fy = d.y;
+                    
+                    // Option 2: Release the node to float naturally again (current behavior)
+                    d.fx = null;
+                    d.fy = null;
+                    
+                    // Reset visual styling
+                    const draggedNode = d3.select(event.sourceEvent.target);
+                    draggedNode
+                        .style('cursor', 'pointer')
+                        .style('stroke', '#fff')
+                        .style('stroke-width', '2px');
+                        
+                    // Reset link highlighting
+                    link
+                        .attr('stroke', '#94a3b8')
+                        .attr('stroke-opacity', 0.6)
+                        .attr('stroke-width', 2);
+                });
+            
+            // Apply drag behavior to all nodes
+            node.call(drag);
+            
+            // Add hover and click interactions
+            node
+                .on('mouseover', function(event, d) {
+                    d3.select(this)
+                        .transition()
+                        .duration(200)
+                        .attr('r', sizeMap[d.type] * 1.3)
+                        .attr('stroke-width', 4)
+                        .style('cursor', 'grab');
+                })
+                .on('mouseout', function(event, d) {
+                    d3.select(this)
+                        .transition()
+                        .duration(200)
+                        .attr('r', sizeMap[d.type])
+                        .attr('stroke-width', 3)
+                        .style('cursor', 'pointer');
+                })
+                .on('click', function(event, d) {
+                    event.stopPropagation();
+                    showNodeInfo(d);
+                });
+            
+            // Update positions on tick
+            simulation.on('tick', () => {
+                link
+                    .attr('x1', d => d.source.x)
+                    .attr('y1', d => d.source.y)
+                    .attr('x2', d => d.target.x)
+                    .attr('y2', d => d.target.y);
+                
+                node
+                    .attr('cx', d => d.x)
+                    .attr('cy', d => d.y);
+                
+                label
+                    .attr('x', d => d.x)
+                    .attr('y', d => d.y);
+            });
+            
+            function showNodeInfo(d) {
+                const panel = document.getElementById('info-panel');
+                const nameEl = document.getElementById('node-name');
+                const detailsEl = document.getElementById('node-details');
+                
+                nameEl.textContent = d.name;
+                detailsEl.innerHTML = `
+                    <p><strong>Type:</strong> ${d.type}</p>
+                    <p><strong>Status:</strong> <span style="color: ${colorMap[d.status]}; font-weight: bold;">${d.status}</span></p>
+                    ${d.score ? `<p><strong>Score:</strong> ${d.score}/100</p>` : ''}
+                    ${d.value ? `<p><strong>Value:</strong> ${d.value.length > 50 ? d.value.substring(0, 50) + '...' : d.value}</p>` : ''}
+                `;
+                
+                panel.style.display = 'block';
+                
+                // Hide panel after 5 seconds
+                setTimeout(() => {
+                    panel.style.display = 'none';
+                }, 5000);
+            }
+        }
+        
+        // Initialize when page loads
+        window.addEventListener('load', initTagMap);
+    </script>
+</body>
+</html>

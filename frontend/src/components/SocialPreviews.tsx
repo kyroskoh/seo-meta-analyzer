@@ -19,7 +19,7 @@ export default function SocialPreviews() {
     const siteName = tags.ogSiteName || new URL(url).hostname;
 
     return (
-      <div className="border border-gray-200 rounded-lg overflow-hidden max-w-md bg-white">
+      <div className="border border-gray-200 rounded-lg overflow-hidden w-full max-w-sm bg-white">
         {/* Image */}
         <div className="relative h-48 bg-gray-100 flex items-center justify-center">
           {image ? (
@@ -59,7 +59,7 @@ export default function SocialPreviews() {
     const cardType = tags.twitterCard || 'summary';
 
     return (
-      <div className="border border-gray-200 rounded-2xl overflow-hidden max-w-md bg-white">
+      <div className="border border-gray-200 rounded-2xl overflow-hidden w-full max-w-sm bg-white">
         {cardType === 'summary_large_image' && (
           <div className="relative h-48 bg-gray-100 flex items-center justify-center">
             {image ? (
@@ -120,7 +120,7 @@ export default function SocialPreviews() {
     const image = tags.ogImage || '/placeholder-social.jpg';
 
     return (
-      <div className="border border-gray-200 rounded overflow-hidden max-w-md bg-white">
+      <div className="border border-gray-200 rounded overflow-hidden w-full max-w-sm bg-white">
         {/* Image */}
         <div className="relative h-40 bg-gray-100 flex items-center justify-center">
           {image ? (
@@ -153,68 +153,168 @@ export default function SocialPreviews() {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6">
-      <h3 className="text-xl font-semibold mb-6">Social Media Previews</h3>
-      
-      <div className="grid gap-8 md:grid-cols-1 lg:grid-cols-3">
-        {/* Facebook/Meta */}
-        <div>
-          <h4 className="font-medium text-gray-900 mb-3 flex items-center">
-            <div className="w-5 h-5 bg-blue-600 rounded mr-2"></div>
-            Facebook / Meta
-          </h4>
-          <FacebookPreview />
+    <div className="space-y-8">
+      {/* Facebook/Meta Section */}
+      <div className="bg-white rounded-lg shadow-md p-8">
+        <h3 className="text-xl font-semibold mb-6 text-gray-900 flex items-center">
+          <div className="w-6 h-6 bg-blue-600 rounded mr-3"></div>
+          Facebook / Meta Preview
+        </h3>
+        
+        <div className="flex flex-col xl:flex-row xl:items-start xl:space-x-8 space-y-6 xl:space-y-0">
+          <div className="xl:flex-shrink-0 xl:w-80">
+            <FacebookPreview />
+          </div>
           
-          {/* Analysis */}
-          <div className="mt-3 p-3 bg-gray-50 rounded text-xs">
-            <div className="space-y-1">
-              {!tags.ogTitle && <div className="text-red-600">⚠️ Missing og:title</div>}
-              {!tags.ogDescription && <div className="text-red-600">⚠️ Missing og:description</div>}
-              {!tags.ogImage && <div className="text-yellow-600">⚠️ Missing og:image</div>}
-              {tags.ogTitle && tags.ogDescription && tags.ogImage && (
-                <div className="text-green-600">✅ All required OG tags present</div>
-              )}
+          <div className="flex-1 min-w-0">
+            <h4 className="font-semibold text-gray-900 mb-4">Analysis & Recommendations</h4>
+            <div className="space-y-3">
+              {/* Status indicators */}
+              <div className="grid gap-3">
+                {!tags.ogTitle && (
+                  <div className="flex items-center p-3 bg-red-50 border border-red-200 rounded-lg text-sm">
+                    <div className="text-red-500 mr-2">⚠️</div>
+                    <div>
+                      <div className="font-medium text-red-800">Missing og:title</div>
+                      <div className="text-red-600">Add an og:title meta tag for better Facebook sharing</div>
+                    </div>
+                  </div>
+                )}
+                {!tags.ogDescription && (
+                  <div className="flex items-center p-3 bg-red-50 border border-red-200 rounded-lg text-sm">
+                    <div className="text-red-500 mr-2">⚠️</div>
+                    <div>
+                      <div className="font-medium text-red-800">Missing og:description</div>
+                      <div className="text-red-600">Add an og:description meta tag for better engagement</div>
+                    </div>
+                  </div>
+                )}
+                {!tags.ogImage && (
+                  <div className="flex items-center p-3 bg-yellow-50 border border-yellow-200 rounded-lg text-sm">
+                    <div className="text-yellow-600 mr-2">⚠️</div>
+                    <div>
+                      <div className="font-medium text-yellow-800">Missing og:image</div>
+                      <div className="text-yellow-700">Add an og:image for visual appeal when shared</div>
+                    </div>
+                  </div>
+                )}
+                {tags.ogTitle && tags.ogDescription && tags.ogImage && (
+                  <div className="flex items-center p-3 bg-green-50 border border-green-200 rounded-lg text-sm">
+                    <div className="text-green-500 mr-2">✅</div>
+                    <div>
+                      <div className="font-medium text-green-800">All required OG tags present</div>
+                      <div className="text-green-700">Your page is optimized for Facebook sharing!</div>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Twitter */}
-        <div>
-          <h4 className="font-medium text-gray-900 mb-3 flex items-center">
-            <div className="w-5 h-5 bg-black rounded mr-2"></div>
-            Twitter / X
-          </h4>
-          <TwitterPreview />
+      {/* Twitter/X Section */}
+      <div className="bg-white rounded-lg shadow-md p-8">
+        <h3 className="text-xl font-semibold mb-6 text-gray-900 flex items-center">
+          <div className="w-6 h-6 bg-black rounded mr-3"></div>
+          Twitter / X Preview
+        </h3>
+        
+        <div className="flex flex-col xl:flex-row xl:items-start xl:space-x-8 space-y-6 xl:space-y-0">
+          <div className="xl:flex-shrink-0 xl:w-80">
+            <TwitterPreview />
+          </div>
           
-          {/* Analysis */}
-          <div className="mt-3 p-3 bg-gray-50 rounded text-xs">
-            <div className="space-y-1">
-              {!tags.twitterCard && <div className="text-red-600">⚠️ Missing twitter:card</div>}
-              {!tags.twitterImage && !tags.ogImage && <div className="text-yellow-600">⚠️ Missing twitter:image</div>}
-              {tags.twitterCard && (
-                <div className="text-green-600">✅ Card type: {tags.twitterCard}</div>
-              )}
+          <div className="flex-1 min-w-0">
+            <h4 className="font-semibold text-gray-900 mb-4">Analysis & Recommendations</h4>
+            <div className="space-y-3">
+              <div className="grid gap-3">
+                {!tags.twitterCard && (
+                  <div className="flex items-center p-3 bg-red-50 border border-red-200 rounded-lg text-sm">
+                    <div className="text-red-500 mr-2">⚠️</div>
+                    <div>
+                      <div className="font-medium text-red-800">Missing twitter:card</div>
+                      <div className="text-red-600">Add a twitter:card meta tag (summary or summary_large_image)</div>
+                    </div>
+                  </div>
+                )}
+                {!tags.twitterImage && !tags.ogImage && (
+                  <div className="flex items-center p-3 bg-yellow-50 border border-yellow-200 rounded-lg text-sm">
+                    <div className="text-yellow-600 mr-2">⚠️</div>
+                    <div>
+                      <div className="font-medium text-yellow-800">Missing twitter:image</div>
+                      <div className="text-yellow-700">Add a twitter:image or og:image for visual appeal</div>
+                    </div>
+                  </div>
+                )}
+                {tags.twitterCard && (
+                  <div className="flex items-center p-3 bg-green-50 border border-green-200 rounded-lg text-sm">
+                    <div className="text-green-500 mr-2">✅</div>
+                    <div>
+                      <div className="font-medium text-green-800">Card type: {tags.twitterCard}</div>
+                      <div className="text-green-700">Twitter card is configured correctly</div>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* LinkedIn */}
-        <div>
-          <h4 className="font-medium text-gray-900 mb-3 flex items-center">
-            <div className="w-5 h-5 bg-blue-700 rounded mr-2"></div>
-            LinkedIn
-          </h4>
-          <LinkedInPreview />
+      {/* LinkedIn Section */}
+      <div className="bg-white rounded-lg shadow-md p-8">
+        <h3 className="text-xl font-semibold mb-6 text-gray-900 flex items-center">
+          <div className="w-6 h-6 bg-blue-700 rounded mr-3"></div>
+          LinkedIn Preview
+        </h3>
+        
+        <div className="flex flex-col xl:flex-row xl:items-start xl:space-x-8 space-y-6 xl:space-y-0">
+          <div className="xl:flex-shrink-0 xl:w-80">
+            <LinkedInPreview />
+          </div>
           
-          {/* Analysis */}
-          <div className="mt-3 p-3 bg-gray-50 rounded text-xs">
-            <div className="space-y-1">
-              {!tags.ogTitle && <div className="text-red-600">⚠️ Missing og:title</div>}
-              {!tags.ogDescription && <div className="text-red-600">⚠️ Missing og:description</div>}
-              {!tags.ogImage && <div className="text-yellow-600">⚠️ Missing og:image</div>}
-              {tags.ogTitle && tags.ogDescription && tags.ogImage && (
-                <div className="text-green-600">✅ LinkedIn ready</div>
-              )}
+          <div className="flex-1 min-w-0">
+            <h4 className="font-semibold text-gray-900 mb-4">Analysis & Recommendations</h4>
+            <div className="space-y-3">
+              <div className="grid gap-3">
+                {!tags.ogTitle && (
+                  <div className="flex items-center p-3 bg-red-50 border border-red-200 rounded-lg text-sm">
+                    <div className="text-red-500 mr-2">⚠️</div>
+                    <div>
+                      <div className="font-medium text-red-800">Missing og:title</div>
+                      <div className="text-red-600">LinkedIn uses og:title for post titles</div>
+                    </div>
+                  </div>
+                )}
+                {!tags.ogDescription && (
+                  <div className="flex items-center p-3 bg-red-50 border border-red-200 rounded-lg text-sm">
+                    <div className="text-red-500 mr-2">⚠️</div>
+                    <div>
+                      <div className="font-medium text-red-800">Missing og:description</div>
+                      <div className="text-red-600">LinkedIn uses og:description for post previews</div>
+                    </div>
+                  </div>
+                )}
+                {!tags.ogImage && (
+                  <div className="flex items-center p-3 bg-yellow-50 border border-yellow-200 rounded-lg text-sm">
+                    <div className="text-yellow-600 mr-2">⚠️</div>
+                    <div>
+                      <div className="font-medium text-yellow-800">Missing og:image</div>
+                      <div className="text-yellow-700">Professional images perform better on LinkedIn</div>
+                    </div>
+                  </div>
+                )}
+                {tags.ogTitle && tags.ogDescription && tags.ogImage && (
+                  <div className="flex items-center p-3 bg-green-50 border border-green-200 rounded-lg text-sm">
+                    <div className="text-green-500 mr-2">✅</div>
+                    <div>
+                      <div className="font-medium text-green-800">LinkedIn ready</div>
+                      <div className="text-green-700">Your content is optimized for professional sharing</div>
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>

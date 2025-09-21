@@ -43,7 +43,7 @@ export default function SERPPreview() {
 
   return (
     <div className="bg-white rounded-lg shadow-md p-6">
-      <h3 className="text-xl font-semibold mb-4">Google SERP Preview</h3>
+      <h3 className="text-xl font-semibold mb-4 text-gray-900">Google SERP Preview</h3>
       
       {/* SERP Result Container */}
       <div className="bg-white border border-gray-200 rounded-lg p-4 max-w-2xl">
@@ -71,10 +71,10 @@ export default function SERPPreview() {
 
       {/* Analysis */}
       <div className="mt-4 p-4 bg-gray-50 rounded-lg">
-        <h4 className="font-medium text-gray-900 mb-2">SERP Analysis</h4>
+        <h4 className="font-semibold text-gray-900 mb-2">SERP Analysis</h4>
         <div className="space-y-2 text-sm">
           <div className="flex justify-between">
-            <span>Title Length:</span>
+            <span className="font-medium text-gray-900">Title Length:</span>
             <span className={`font-semibold ${
               tags.title?.length > 60 ? 'text-red-700' : 
               tags.title?.length >= 30 ? 'text-green-700' : 'text-orange-600'
@@ -85,7 +85,7 @@ export default function SERPPreview() {
           </div>
           
           <div className="flex justify-between">
-            <span>Description Length:</span>
+            <span className="font-medium text-gray-900">Description Length:</span>
             <span className={`font-semibold ${
               tags.description?.length > 160 ? 'text-red-700' : 
               tags.description?.length >= 120 ? 'text-green-700' : 'text-orange-600'

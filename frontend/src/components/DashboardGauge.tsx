@@ -47,8 +47,8 @@ function ScoreGauge({ score }: { score: number }) {
         {/* Score text */}
         <div className="absolute inset-0 flex items-center justify-center flex-col">
           <span className="text-4xl font-bold text-gray-900">{score}</span>
-          <span className="text-lg text-gray-600">/100</span>
-          <span className="text-sm text-gray-500 font-medium">SEO Score</span>
+          <span className="text-lg text-gray-700 font-medium">/100</span>
+          <span className="text-sm text-gray-700 font-semibold">SEO Score</span>
         </div>
       </div>
     </div>
@@ -157,7 +157,7 @@ export default function DashboardGauge() {
 
   return (
     <div className="bg-white rounded-lg shadow-md p-6">
-      <h3 className="text-xl font-semibold mb-6 text-center">SEO Dashboard</h3>
+      <h3 className="text-xl font-semibold mb-6 text-center text-gray-900">SEO Dashboard</h3>
       
       {/* Score Gauge */}
       <div className="mb-8">
@@ -166,7 +166,7 @@ export default function DashboardGauge() {
 
       {/* Category Breakdown */}
       <div className="mb-6">
-        <h4 className="text-lg font-medium text-gray-900 mb-4">Category Scores</h4>
+        <h4 className="text-lg font-semibold text-gray-900 mb-4">Category Scores</h4>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           {Object.entries(breakdown).map(([category, categoryScore]) => (
             <div key={category} className="text-center p-3 bg-gray-50 rounded-lg">
@@ -176,7 +176,7 @@ export default function DashboardGauge() {
               }`}>
                 {categoryScore}
               </div>
-              <p className="text-sm text-gray-600 capitalize">{category}</p>
+              <p className="text-sm text-gray-700 font-medium capitalize">{category}</p>
             </div>
           ))}
         </div>
@@ -184,7 +184,7 @@ export default function DashboardGauge() {
 
       {/* Recommendations by Category */}
       <div className="space-y-3">
-        <h4 className="text-lg font-medium text-gray-900">Recommendations & Quick Fixes</h4>
+        <h4 className="text-lg font-semibold text-gray-900">Recommendations & Quick Fixes</h4>
         {categoryNames.map(category => (
           <RecommendationCategory
             key={category}
@@ -198,7 +198,7 @@ export default function DashboardGauge() {
       {/* Overall Meta Tags Template */}
       <div className="mt-6 pt-6 border-t border-gray-200">
         <div className="flex items-center justify-between mb-3">
-          <h4 className="text-lg font-medium text-gray-900">Complete Meta Tags Template</h4>
+          <h4 className="text-lg font-semibold text-gray-900">Complete Meta Tags Template</h4>
           <CopyToClipboard 
             text={`<title>${tags.title || 'Your Page Title - Brand Name'}</title>
 <meta name="description" content="${tags.description || 'Your compelling meta description here (150-160 characters)'}" />

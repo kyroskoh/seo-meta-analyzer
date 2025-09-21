@@ -1,9 +1,12 @@
 import URLInputForm from '@/components/URLInputForm';
 import SEOResults from '@/components/SEOResults';
+import ThreeBackground from '@/components/ThreeBackground';
+import DashboardGauge from '@/components/DashboardGauge';
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 relative">
+      <ThreeBackground />
       {/* Header */}
       <header className="bg-white shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
@@ -20,9 +23,16 @@ export default function Home() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+      <main className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 relative z-10">
         <URLInputForm />
-        <SEOResults />
+        <div className="grid lg:grid-cols-2 gap-8 mt-8">
+          <div>
+            <DashboardGauge />
+          </div>
+          <div>
+            <SEOResults />
+          </div>
+        </div>
       </main>
 
       {/* Footer */}

@@ -49,16 +49,16 @@ export default function SERPPreview() {
       <div className="bg-white border border-gray-200 rounded-lg p-4 max-w-2xl">
         {/* URL breadcrumb */}
         <div className="flex items-center text-sm text-gray-600 mb-1">
-          <span className="text-gray-800">{displayURL}</span>
+          <span className="text-gray-900 font-medium">{displayURL}</span>
         </div>
         
         {/* Title */}
-        <h3 className="text-blue-600 text-xl hover:underline cursor-pointer leading-tight mb-1">
+        <h3 className="text-blue-700 text-xl hover:underline cursor-pointer leading-tight mb-1 font-medium">
           {displayTitle}
         </h3>
         
         {/* Description */}
-        <p className="text-gray-600 text-sm leading-relaxed">
+        <p className="text-gray-700 text-sm leading-relaxed">
           {displayDescription}
         </p>
         
@@ -75,9 +75,9 @@ export default function SERPPreview() {
         <div className="space-y-2 text-sm">
           <div className="flex justify-between">
             <span>Title Length:</span>
-            <span className={`font-medium ${
-              tags.title?.length > 60 ? 'text-red-600' : 
-              tags.title?.length >= 30 ? 'text-green-600' : 'text-yellow-600'
+            <span className={`font-semibold ${
+              tags.title?.length > 60 ? 'text-red-700' : 
+              tags.title?.length >= 30 ? 'text-green-700' : 'text-orange-600'
             }`}>
               {tags.title?.length || 0}/60 chars
               {tags.title && tags.title.length > 60 && ' (truncated)'}
@@ -86,9 +86,9 @@ export default function SERPPreview() {
           
           <div className="flex justify-between">
             <span>Description Length:</span>
-            <span className={`font-medium ${
-              tags.description?.length > 160 ? 'text-red-600' : 
-              tags.description?.length >= 120 ? 'text-green-600' : 'text-yellow-600'
+            <span className={`font-semibold ${
+              tags.description?.length > 160 ? 'text-red-700' : 
+              tags.description?.length >= 120 ? 'text-green-700' : 'text-orange-600'
             }`}>
               {tags.description?.length || 0}/160 chars
               {tags.description && tags.description.length > 160 && ' (truncated)'}
@@ -96,13 +96,13 @@ export default function SERPPreview() {
           </div>
           
           {(!tags.title || tags.title.length < 30) && (
-            <div className="text-yellow-600 text-xs">
+            <div className="text-orange-600 text-xs font-medium">
               ⚠️ Title is shorter than recommended (30-60 characters)
             </div>
           )}
           
           {(!tags.description || tags.description.length < 120) && (
-            <div className="text-yellow-600 text-xs">
+            <div className="text-orange-600 text-xs font-medium">
               ⚠️ Description is shorter than recommended (120-160 characters)  
             </div>
           )}

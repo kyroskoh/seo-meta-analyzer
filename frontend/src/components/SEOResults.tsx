@@ -9,26 +9,26 @@ import SocialPreviews from './SocialPreviews';
 const getIssueIcon = (type: string) => {
   switch (type) {
     case 'error':
-      return <XCircle className="h-5 w-5 text-red-500" />;
+      return <XCircle className="h-5 w-5 text-red-600" />;
     case 'warning':
-      return <AlertTriangle className="h-5 w-5 text-yellow-500" />;
+      return <AlertTriangle className="h-5 w-5 text-orange-600" />;
     case 'info':
-      return <Info className="h-5 w-5 text-blue-500" />;
+      return <Info className="h-5 w-5 text-blue-600" />;
     default:
-      return <Info className="h-5 w-5 text-gray-500" />;
+      return <Info className="h-5 w-5 text-gray-600" />;
   }
 };
 
 const getScoreColor = (score: number) => {
-  if (score >= 80) return 'text-green-600';
-  if (score >= 60) return 'text-yellow-600';
-  return 'text-red-600';
+  if (score >= 80) return 'text-green-700';
+  if (score >= 60) return 'text-orange-600';
+  return 'text-red-700';
 };
 
 const getScoreBg = (score: number) => {
-  if (score >= 80) return 'bg-green-100';
-  if (score >= 60) return 'bg-yellow-100';
-  return 'bg-red-100';
+  if (score >= 80) return 'bg-green-50 border border-green-200';
+  if (score >= 60) return 'bg-orange-50 border border-orange-200';
+  return 'bg-red-50 border border-red-200';
 };
 
 export default function SEOResults() {

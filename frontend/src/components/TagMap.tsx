@@ -224,12 +224,12 @@ export default function TagMap() {
     };
     addLinks(hierarchyData);
 
-    // Color mapping for node status
+    // Color mapping for node status - improved contrast
     const colorMap = {
-      good: '#10b981',    // green
-      warning: '#f59e0b', // amber
-      error: '#ef4444',   // red
-      missing: '#6b7280'  // gray
+      good: '#059669',    // darker green for better contrast
+      warning: '#d97706', // darker amber for better contrast
+      error: '#dc2626',   // darker red for better contrast
+      missing: '#4b5563'  // darker gray for better contrast
     };
 
     // Size mapping for node types
@@ -282,7 +282,7 @@ export default function TagMap() {
         })
       );
 
-    // Add labels
+    // Add labels with better contrast
     const label = svg.append('g')
       .selectAll('text')
       .data(nodes)
@@ -292,7 +292,7 @@ export default function TagMap() {
       .attr('font-weight', d => d.type === 'root' ? 'bold' : d.type === 'category' ? '600' : 'normal')
       .attr('text-anchor', 'middle')
       .attr('dy', d => sizeMap[d.type] + 15)
-      .attr('fill', '#374151')
+      .attr('fill', '#1f2937')  // darker text for better contrast
       .style('pointer-events', 'none');
 
     // Add hover and click interactions
@@ -361,21 +361,21 @@ export default function TagMap() {
     <div className="bg-white rounded-lg shadow-md p-6">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-xl font-semibold">SEO Tag Map</h3>
-        <div className="flex items-center space-x-4 text-sm">
+        <div className="flex items-center space-x-4 text-sm font-medium text-gray-700">
           <div className="flex items-center">
-            <div className="w-3 h-3 rounded-full bg-green-500 mr-2"></div>
+            <div className="w-3 h-3 rounded-full bg-green-600 mr-2"></div>
             <span>Good</span>
           </div>
           <div className="flex items-center">
-            <div className="w-3 h-3 rounded-full bg-yellow-500 mr-2"></div>
+            <div className="w-3 h-3 rounded-full bg-orange-600 mr-2"></div>
             <span>Warning</span>
           </div>
           <div className="flex items-center">
-            <div className="w-3 h-3 rounded-full bg-red-500 mr-2"></div>
+            <div className="w-3 h-3 rounded-full bg-red-600 mr-2"></div>
             <span>Error</span>
           </div>
           <div className="flex items-center">
-            <div className="w-3 h-3 rounded-full bg-gray-500 mr-2"></div>
+            <div className="w-3 h-3 rounded-full bg-gray-600 mr-2"></div>
             <span>Missing</span>
           </div>
         </div>

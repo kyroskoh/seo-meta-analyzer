@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
+const analyzer = require('./services/analyzer');
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -34,6 +35,34 @@ app.get('/health', (req, res) => {
     uptime: process.uptime(),
     memory: process.memoryUsage()
   });
+});
+
+// SEO Analysis endpoint
+app.post('/analyze', async (req, res) => {
+  try {
+    const { url } = req.body;
+    
+    if (!url) {
+      return res.status(400).json({
+        error: {
+          message: 'URL is required',
+          status: 400
+        }
+      });
+    }
+    
+    const result = await analyzer.analyze(url);
+    res.json(result);
+  } catch (error) {
+    console.error('Analysis error:', error);
+    res.status(error.status || 500).json({
+      error: {
+        message: error.message || 'Analysis failed',
+        status: error.status || 500,
+        url: error.url
+      }
+    });
+  }
 });
 
 // Error handling middleware

@@ -2,6 +2,9 @@
 
 import { useSEOStore } from '@/lib/store';
 import { CheckCircle, AlertTriangle, XCircle, Info } from 'lucide-react';
+import TagMap from './TagMap';
+import SERPPreview from './SERPPreview';
+import SocialPreviews from './SocialPreviews';
 
 const getIssueIcon = (type: string) => {
   switch (type) {
@@ -71,6 +74,15 @@ export default function SEOResults() {
           ))}
         </div>
       </div>
+
+      {/* Interactive Tag Map */}
+      <TagMap />
+
+      {/* SERP Preview */}
+      <SERPPreview />
+
+      {/* Social Media Previews */}
+      <SocialPreviews />
 
       {/* Issues */}
       {issues.length > 0 && (
